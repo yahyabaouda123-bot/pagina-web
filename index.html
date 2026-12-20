@@ -1,0 +1,1108 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los materiales | Proyecto de Tecnología</title>
+
+<style>
+:root {
+  --navy:#102a43;
+  --blue:#1769aa;
+  --gold:#d5a94f;
+  --ink:#243447;
+  --paper:#f4f7fb;
+  --line:#dce5ee;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.65;
+}
+
+.hero {
+  background:
+  linear-gradient(120deg,rgba(8,25,44,.94),rgba(17,75,119,.84)),
+  url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1800&q=85') center/cover;
+  color:white;
+  text-align:center;
+  padding:75px 20px;
+}
+
+.hero h1 {
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  margin:12px 0;
+}
+
+.hero p {
+  max-width:750px;
+  margin:auto;
+  color:#e8f0f7;
+  font-size:1.1rem;
+}
+
+.eyebrow {
+  color:#f0d18a;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:12px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--navy);
+  font-weight:bold;
+  padding:8px 11px;
+  border-radius:20px;
+  font-size:.88rem;
+}
+
+nav a:hover {
+  background:#eaf2f9;
+}
+
+main {
+  max-width:1120px;
+  margin:auto;
+  padding:25px 18px 55px;
+}
+
+section {
+  background:white;
+  margin-bottom:28px;
+  padding:30px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  box-shadow:0 8px 25px #102a4309;
+}
+
+h2 {
+  color:var(--navy);
+  font-size:2rem;
+  margin-top:0;
+}
+
+h3 {
+  color:#145c94;
+  margin-top:25px;
+}
+
+h4 {
+  color:var(--navy);
+}
+
+.lead {
+  color:#52677b;
+  font-size:1.08rem;
+}
+
+.heroimg {
+  width:100%;
+  height:270px;
+  object-fit:cover;
+  border-radius:13px;
+  margin:18px 0;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+  margin:16px 0;
+}
+
+.card {
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:17px;
+  background:white;
+}
+
+.card img {
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  border-radius:9px;
+}
+
+.card h3 {
+  margin:10px 0 5px;
+}
+
+.card p {
+  color:#607387;
+}
+
+.two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.callout {
+  padding:16px;
+  border-left:5px solid var(--gold);
+  background:#fff8e9;
+  border-radius:9px;
+  margin:18px 0;
+}
+
+.pill {
+  display:inline-block;
+  background:#eaf2f9;
+  color:#155a91;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:.8rem;
+  font-weight:bold;
+}
+
+.indexbox {
+  background:#f4f8fc;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:18px;
+}
+
+.indexbox ol {
+  columns:2;
+}
+
+.indexbox a {
+  color:#1769aa;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  margin:16px 0;
+}
+
+th,td {
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid var(--line);
+}
+
+th {
+  background:var(--navy);
+  color:white;
+}
+
+tr:nth-child(even) td {
+  background:#f7f9fc;
+}
+
+.quiz {
+  background:#f5f8fc;
+  border:1px solid var(--line);
+  padding:20px;
+  border-radius:14px;
+}
+
+.answers {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:9px;
+}
+
+.answers button {
+  background:white;
+  border:1px solid #cbd8e4;
+  border-radius:9px;
+  padding:12px;
+  cursor:pointer;
+  text-align:left;
+  font:inherit;
+}
+
+.answers button:hover {
+  background:#edf5fc;
+}
+
+.feedback {
+  font-weight:bold;
+  margin-top:12px;
+  min-height:25px;
+}
+
+.good { color:#247a58; }
+.bad { color:#a84b28; }
+
+.button {
+  background:#1769aa;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:11px 17px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+footer {
+  background:var(--navy);
+  color:#dce8f2;
+  text-align:center;
+  padding:28px;
+}
+
+@media(max-width:700px) {
+  .two { grid-template-columns:1fr; }
+  .indexbox ol { columns:1; }
+  section { padding:19px; }
+  nav { position:static; }
+  table { font-size:.88rem; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="eyebrow">PROYECTO DE TECNOLOGÍA</div>
+  <h1>LOS MATERIALES</h1>
+  <p>
+    Descubre los materiales que hacen posible nuestro mundo:
+    su historia, sus propiedades, sus tipos y sus aplicaciones
+    en los objetos tecnológicos.
+  </p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#historia">Historia</a>
+  <a href="#clasificacion">Clasificación</a>
+  <a href="#propiedades">Propiedades</a>
+  <a href="#metales">Metales</a>
+  <a href="#plasticos">Plásticos</a>
+  <a href="#petreos">Pétreos</a>
+  <a href="#madera">Madera</a>
+</nav>
+
+<main>
+
+<!-- 1. INICIO -->
+
+<section id="inicio">
+  <span class="pill">01 · INICIO</span>
+  <h2>Bienvenidos al mundo de los materiales</h2>
+
+  <p class="lead">
+    Todo lo que nos rodea está fabricado con materiales.
+    Elegir el material adecuado es fundamental para que
+    cada objeto cumpla su función.
+  </p>
+
+  <img class="heroimg"
+  src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1400&q=85"
+  alt="Herramientas y materiales">
+
+  <div class="callout">
+    <strong>Objetivo del proyecto:</strong>
+    aprender a reconocer las principales familias de materiales,
+    comparar sus propiedades y relacionarlas con objetos cotidianos.
+  </div>
+
+  <h3>Índice de contenidos</h3>
+
+  <div class="indexbox">
+    <ol id="indice"></ol>
+  </div>
+</section>
+
+<!-- 2. HISTORIA -->
+
+<section id="historia">
+  <span class="pill">02 · HISTORIA</span>
+  <h2>Historia de los materiales</h2>
+
+  <p class="lead">
+    A lo largo del tiempo, las personas han aprendido a
+    transformar materiales para fabricar herramientas,
+    viviendas, máquinas y medios de transporte.
+  </p>
+
+  <img class="heroimg"
+  src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1400&q=85"
+  alt="Taller industrial">
+
+  <div class="grid">
+
+    <article class="card">
+      <h3>Prehistoria</h3>
+      <p>
+        Se utilizaban piedra, madera, huesos y fibras vegetales
+        para fabricar herramientas, refugios y utensilios.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Edad de los Metales</h3>
+      <p>
+        El cobre, el bronce y el hierro permitieron fabricar
+        herramientas y objetos más resistentes.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Revolución Industrial</h3>
+      <p>
+        La producción de hierro y acero transformó
+        la construcción, el transporte y la fabricación.
+      </p>
+    </article>
+
+    <article class="card">
+      <h3>Época actual</h3>
+      <p>
+        Se desarrollan plásticos técnicos, materiales
+        compuestos y materiales más sostenibles.
+      </p>
+    </article>
+
+  </div>
+
+  <h3>Importancia de su evolución</h3>
+  <p>
+    El descubrimiento y la mejora de los materiales han permitido
+    construir objetos más ligeros, resistentes y duraderos.
+    La tecnología continúa investigando nuevos materiales
+    con mejores propiedades.
+  </p>
+</section>
+
+<!-- 3. CLASIFICACIÓN -->
+
+<section id="clasificacion">
+  <span class="pill">03 · CLASIFICACIÓN</span>
+  <h2>Clasificación de los materiales</h2>
+
+  <p class="lead">
+    Los materiales pueden clasificarse según su origen,
+    composición y propiedades.
+  </p>
+
+  <div class="grid">
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80" alt="Metales">
+      <h3>Metales</h3>
+      <p>
+        Materiales que generalmente conducen bien el calor
+        y la electricidad.
+      </p>
+      <a href="#metales">Conocer los metales →</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?auto=format&fit=crop&w=700&q=80" alt="Plásticos">
+      <h3>Plásticos</h3>
+      <p>
+        Materiales ligeros, moldeables y con propiedades variadas.
+      </p>
+      <a href="#plasticos">Conocer los plásticos →</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=700&q=80" alt="Materiales pétreos">
+      <h3>Materiales pétreos</h3>
+      <p>
+        Materiales de origen mineral utilizados especialmente
+        en construcción.
+      </p>
+      <a href="#petreos">Conocer los pétreos →</a>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80" alt="Madera">
+      <h3>Madera</h3>
+      <p>
+        Material natural de origen vegetal utilizado
+        en muebles y construcciones.
+      </p>
+      <a href="#madera">Conocer la madera →</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- 4. PROPIEDADES -->
+
+<section id="propiedades">
+  <span class="pill">04 · PROPIEDADES</span>
+  <h2>Propiedades de los materiales</h2>
+
+  <p class="lead">
+    Las propiedades permiten conocer cómo se comporta
+    un material y elegir el más adecuado para cada objeto.
+  </p>
+
+  <h3>Propiedades físicas</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Densidad</h4>
+      <p>Relación entre la masa y el volumen.</p>
+    </article>
+
+    <article class="card">
+      <h4>Conductividad térmica</h4>
+      <p>Capacidad para transmitir el calor.</p>
+    </article>
+
+    <article class="card">
+      <h4>Conductividad eléctrica</h4>
+      <p>Capacidad para permitir el paso de electricidad.</p>
+    </article>
+
+    <article class="card">
+      <h4>Dilatación</h4>
+      <p>Cambio de dimensiones debido a la temperatura.</p>
+    </article>
+  </div>
+
+  <h3>Propiedades mecánicas</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Dureza</h4>
+      <p>Resistencia a ser rayado o penetrado.</p>
+    </article>
+
+    <article class="card">
+      <h4>Resistencia</h4>
+      <p>Capacidad para soportar fuerzas sin romperse.</p>
+    </article>
+
+    <article class="card">
+      <h4>Elasticidad</h4>
+      <p>Capacidad para recuperar la forma original.</p>
+    </article>
+
+    <article class="card">
+      <h4>Plasticidad</h4>
+      <p>Capacidad para deformarse permanentemente sin romperse.</p>
+    </article>
+
+    <article class="card">
+      <h4>Tenacidad</h4>
+      <p>Capacidad para absorber energía antes de romperse.</p>
+    </article>
+
+    <article class="card">
+      <h4>Fragilidad</h4>
+      <p>Tendencia a romperse con poca deformación.</p>
+    </article>
+  </div>
+
+  <h3>Propiedades tecnológicas</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Maleabilidad</h4>
+      <p>Capacidad de formar láminas.</p>
+    </article>
+
+    <article class="card">
+      <h4>Ductilidad</h4>
+      <p>Capacidad de formar hilos.</p>
+    </article>
+
+    <article class="card">
+      <h4>Fusibilidad</h4>
+      <p>Facilidad para fundirse mediante calor.</p>
+    </article>
+
+    <article class="card">
+      <h4>Soldabilidad</h4>
+      <p>Facilidad para unirse mediante soldadura.</p>
+    </article>
+  </div>
+
+  <h3>Propiedades ecológicas</h3>
+  <p>
+    La reciclabilidad permite transformar residuos en nuevos productos.
+    La biodegradabilidad es la capacidad de descomponerse mediante
+    procesos naturales. También es importante reutilizar materiales
+    y reducir su impacto ambiental.
+  </p>
+</section>
+
+<!-- 5. METALES -->
+
+<section id="metales">
+  <span class="pill">05 · METALES</span>
+  <h2>Los metales</h2>
+
+  <p class="lead">
+    Los metales se obtienen principalmente de minerales
+    y se utilizan en estructuras, vehículos, herramientas,
+    máquinas y aparatos electrónicos.
+  </p>
+
+  <img class="heroimg"
+  src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1400&q=85"
+  alt="Trabajo con metales">
+
+  <h3>Características de los metales</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Brillo</h4>
+      <p>Muchos presentan una superficie brillante.</p>
+    </article>
+
+    <article class="card">
+      <h4>Conductividad</h4>
+      <p>Generalmente transmiten bien el calor y la electricidad.</p>
+    </article>
+
+    <article class="card">
+      <h4>Maleabilidad</h4>
+      <p>Muchos pueden convertirse en láminas.</p>
+    </article>
+
+    <article class="card">
+      <h4>Ductilidad</h4>
+      <p>Algunos pueden estirarse para formar hilos.</p>
+    </article>
+
+    <article class="card">
+      <h4>Resistencia</h4>
+      <p>Muchos soportan esfuerzos importantes.</p>
+    </article>
+
+    <article class="card">
+      <h4>Reciclabilidad</h4>
+      <p>Muchos metales pueden recuperarse y reciclarse.</p>
+    </article>
+  </div>
+
+  <h3>Tipos de metales</h3>
+
+  <div class="two">
+    <article class="card">
+      <h4>Metales ferrosos</h4>
+      <p>Contienen hierro como componente principal.</p>
+      <ul>
+        <li><strong>Hierro:</strong> herramientas y piezas industriales.</li>
+        <li><strong>Acero:</strong> estructuras, vehículos y máquinas.</li>
+        <li><strong>Fundición:</strong> piezas industriales y componentes.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h4>Metales no ferrosos</h4>
+      <p>No tienen hierro como componente principal.</p>
+      <ul>
+        <li><strong>Aluminio:</strong> ligero y resistente a la corrosión.</li>
+        <li><strong>Cobre:</strong> excelente conductor eléctrico.</li>
+        <li><strong>Zinc:</strong> protección de otros metales.</li>
+        <li><strong>Titanio:</strong> resistente y ligero.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3>Objetos tecnológicos fabricados con metales</h3>
+
+  <table>
+    <tr><th>Objeto</th><th>Material</th><th>Propiedad</th></tr>
+    <tr><td>Cables eléctricos</td><td>Cobre</td><td>Conductividad.</td></tr>
+    <tr><td>Puentes</td><td>Acero</td><td>Resistencia.</td></tr>
+    <tr><td>Bicicletas</td><td>Aluminio o acero</td><td>Ligereza y resistencia.</td></tr>
+    <tr><td>Latas</td><td>Aluminio</td><td>Maleabilidad.</td></tr>
+    <tr><td>Utensilios de cocina</td><td>Acero inoxidable</td><td>Durabilidad.</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Medioambiente:</strong>
+    reciclar metales ayuda a reducir la extracción de minerales
+    y permite aprovechar materiales usados.
+  </div>
+</section>
+
+<!-- 6. PLÁSTICOS -->
+
+<section id="plasticos">
+  <span class="pill">06 · PLÁSTICOS</span>
+  <h2>Los plásticos</h2>
+
+  <p class="lead">
+    Son materiales formados por polímeros que pueden fabricarse
+    con distintas propiedades, colores y grados de flexibilidad.
+  </p>
+
+  <img class="heroimg"
+  src="https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?auto=format&fit=crop&w=1400&q=85"
+  alt="Objetos de plástico">
+
+  <h3>Características de los plásticos</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Ligereza</h4>
+      <p>Muchos tienen poca densidad.</p>
+    </article>
+
+    <article class="card">
+      <h4>Moldeabilidad</h4>
+      <p>Pueden fabricarse con formas variadas.</p>
+    </article>
+
+    <article class="card">
+      <h4>Aislamiento</h4>
+      <p>Muchos son buenos aislantes eléctricos.</p>
+    </article>
+
+    <article class="card">
+      <h4>Resistencia química</h4>
+      <p>Muchos resisten la corrosión y diversas sustancias.</p>
+    </article>
+  </div>
+
+  <h3>Tipos de plásticos</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Termoplásticos</h4>
+      <p>
+        Se ablandan al calentarse y pueden moldearse de nuevo.
+        Ejemplos: PET, PVC, polietileno y polipropileno.
+      </p>
+    </article>
+
+    <article class="card">
+      <h4>Termoestables</h4>
+      <p>
+        Una vez endurecidos no pueden volver a moldearse
+        mediante calentamiento. Ejemplos: baquelita y resinas epoxi.
+      </p>
+    </article>
+
+    <article class="card">
+      <h4>Elastómeros</h4>
+      <p>
+        Pueden deformarse mucho y recuperar su forma.
+        Ejemplos: caucho, silicona y neopreno.
+      </p>
+    </article>
+  </div>
+
+  <h3>Objetos tecnológicos fabricados con plásticos</h3>
+
+  <table>
+    <tr><th>Objeto</th><th>Material</th><th>Uso</th></tr>
+    <tr><td>Botellas</td><td>PET</td><td>Envases.</td></tr>
+    <tr><td>Tuberías</td><td>PVC o PE</td><td>Conducción de agua.</td></tr>
+    <tr><td>Recipientes</td><td>Polipropileno</td><td>Almacenamiento.</td></tr>
+    <tr><td>Cables</td><td>PVC</td><td>Aislamiento eléctrico.</td></tr>
+    <tr><td>Neumáticos</td><td>Caucho</td><td>Elasticidad y agarre.</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Medioambiente:</strong>
+    reducir los plásticos de un solo uso, reutilizar productos
+    y separar correctamente los residuos ayuda a disminuir
+    la contaminación.
+  </div>
+</section>
+
+<!-- 7. PÉTREOS -->
+
+<section id="petreos">
+  <span class="pill">07 · MATERIALES PÉTREOS</span>
+  <h2>Los materiales pétreos</h2>
+
+  <p class="lead">
+    Son materiales de origen mineral que proceden de rocas
+    o se fabrican a partir de materias primas minerales.
+    Se utilizan especialmente en construcción.
+  </p>
+
+  <img class="heroimg"
+  src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1400&q=85"
+  alt="Edificio de construcción">
+
+  <h3>Características de los materiales pétreos</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Dureza</h4>
+      <p>Muchos resisten el rayado y el desgaste.</p>
+    </article>
+
+    <article class="card">
+      <h4>Resistencia a compresión</h4>
+      <p>Muchos soportan bien fuerzas que los comprimen.</p>
+    </article>
+
+    <article class="card">
+      <h4>Durabilidad</h4>
+      <p>Algunos resisten durante mucho tiempo.</p>
+    </article>
+
+    <article class="card">
+      <h4>Fragilidad</h4>
+      <p>Muchos pueden romperse ante golpes o esfuerzos inadecuados.</p>
+    </article>
+  </div>
+
+  <h3>Tipos de materiales pétreos</h3>
+
+  <div class="two">
+    <article class="card">
+      <h4>Pétreos naturales</h4>
+      <ul>
+        <li><strong>Granito:</strong> duro y resistente, usado en encimeras.</li>
+        <li><strong>Mármol:</strong> utilizado en suelos y esculturas.</li>
+        <li><strong>Pizarra:</strong> empleada en cubiertas.</li>
+        <li><strong>Caliza:</strong> utilizada en construcción y fabricación de cal.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h4>Materiales transformados</h4>
+      <ul>
+        <li><strong>Cerámica:</strong> ladrillos, tejas y azulejos.</li>
+        <li><strong>Vidrio:</strong> ventanas y envases.</li>
+        <li><strong>Cemento:</strong> aglomerante para morteros y hormigón.</li>
+        <li><strong>Hormigón:</strong> utilizado en estructuras.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3>Objetos tecnológicos fabricados con pétreos</h3>
+
+  <table>
+    <tr><th>Objeto</th><th>Material</th><th>Aplicación</th></tr>
+    <tr><td>Encimeras</td><td>Granito o mármol</td><td>Superficies resistentes.</td></tr>
+    <tr><td>Tejados</td><td>Pizarra o cerámica</td><td>Protección de edificios.</td></tr>
+    <tr><td>Puentes</td><td>Hormigón</td><td>Estructuras.</td></tr>
+    <tr><td>Ventanas</td><td>Vidrio</td><td>Iluminación y protección.</td></tr>
+    <tr><td>Suelos</td><td>Cerámica o piedra</td><td>Pavimentación.</td></tr>
+  </table>
+</section>
+
+<!-- 8. MADERA -->
+
+<section id="madera">
+  <span class="pill">08 · MADERA</span>
+  <h2>La madera</h2>
+
+  <p class="lead">
+    La madera es un material natural de origen vegetal
+    que se obtiene principalmente del tronco de los árboles.
+    Se utiliza en construcción, carpintería y fabricación de objetos.
+  </p>
+
+  <img class="heroimg"
+  src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1400&q=85"
+  alt="Muebles de madera">
+
+  <h3>Características de la madera</h3>
+
+  <div class="grid">
+    <article class="card">
+      <h4>Origen natural</h4>
+      <p>Procede de los árboles y presenta vetas características.</p>
+    </article>
+
+    <article class="card">
+      <h4>Ligereza</h4>
+      <p>Generalmente pesa menos que muchos metales y pétreos.</p>
+    </article>
+
+    <article class="card">
+      <h4>Facilidad de trabajo</h4>
+      <p>Puede cortarse, lijarse y perforarse.</p>
+    </article>
+
+    <article class="card">
+      <h4>Aislamiento</h4>
+      <p>La madera seca es relativamente buen aislante.</p>
+    </article>
+
+    <article class="card">
+      <h4>Humedad</h4>
+      <p>Puede absorber agua y deformarse.</p>
+    </article>
+
+    <article class="card">
+      <h4>Combustibilidad</h4>
+      <p>Es un material combustible.</p>
+    </article>
+  </div>
+
+  <h3>Tipos de madera</h3>
+
+  <div class="two">
+    <article class="card">
+      <h4>Maderas naturales</h4>
+      <ul>
+        <li><strong>Pino:</strong> ligero y fácil de trabajar.</li>
+        <li><strong>Abeto:</strong> utilizado en construcción.</li>
+        <li><strong>Roble:</strong> duro y resistente.</li>
+        <li><strong>Haya:</strong> utilizada en muebles.</li>
+        <li><strong>Nogal:</strong> apreciado en carpintería.</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h4>Derivados de la madera</h4>
+      <ul>
+        <li><strong>Contrachapado:</strong> varias chapas pegadas.</li>
+        <li><strong>Aglomerado:</strong> partículas de madera unidas.</li>
+        <li><strong>MDF o DM:</strong> fibras prensadas con adhesivo.</li>
+      </ul>
+    </article>
+  </div>
+
+  <h3>Objetos tecnológicos fabricados con madera</h3>
+
+  <table>
+    <tr><th>Objeto</th><th>Material</th><th>Uso</th></tr>
+    <tr><td>Mesas y sillas</td><td>Roble, pino o haya</td><td>Mobiliario.</td></tr>
+    <tr><td>Puertas</td><td>Madera o MDF</td><td>Carpintería.</td></tr>
+    <tr><td>Lápices</td><td>Madera blanda</td><td>Material escolar.</td></tr>
+    <tr><td>Instrumentos musicales</td><td>Abeto o arce</td><td>Fabricación musical.</td></tr>
+    <tr><td>Viviendas</td><td>Pino o abeto</td><td>Estructuras y revestimientos.</td></tr>
+  </table>
+
+  <div class="callout">
+    <strong>Medioambiente:</strong>
+    la madera es renovable si procede de bosques gestionados
+    de forma sostenible. Es importante evitar la tala ilegal.
+  </div>
+</section>
+
+<!-- 9. CUESTIONARIO -->
+
+<section id="repaso">
+  <span class="pill">09 · ACTIVIDAD FINAL</span>
+  <h2>Comprueba lo que has aprendido</h2>
+
+  <p class="lead">
+    Responde al siguiente cuestionario para repasar
+    los contenidos del proyecto.
+  </p>
+
+  <div class="quiz">
+    <div id="pregunta"></div>
+    <div class="feedback" id="feedback"></div>
+    <p id="resultado"></p>
+    <button class="button" id="siguiente" style="display:none">
+      Siguiente pregunta
+    </button>
+    <button class="button" id="reiniciar" style="display:none">
+      Repetir cuestionario
+    </button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>PROYECTO DE TECNOLOGÍA · LOS MATERIALES</strong>
+  <br>
+  Historia · Clasificación · Propiedades · Aplicaciones
+</footer>
+
+<script>
+
+// GENERAR ÍNDICE AUTOMÁTICO
+
+const secciones = document.querySelectorAll("main section");
+const indice = document.getElementById("indice");
+
+secciones.forEach(seccion => {
+  const titulo = seccion.querySelector("h2");
+
+  if (!titulo) return;
+
+  const elemento = document.createElement("li");
+  const enlace = document.createElement("a");
+
+  enlace.href = "#" + seccion.id;
+  enlace.textContent = titulo.textContent;
+
+  elemento.appendChild(enlace);
+  indice.appendChild(elemento);
+});
+
+// CUESTIONARIO INTERACTIVO
+
+const preguntas = [
+  {
+    pregunta:"¿Qué propiedad permite a un metal formar láminas?",
+    respuestas:["Ductilidad","Maleabilidad","Fragilidad"],
+    correcta:1,
+    explicacion:"La maleabilidad permite formar láminas."
+  },
+  {
+    pregunta:"¿Qué metal se utiliza mucho en cables eléctricos?",
+    respuestas:["Cobre","Zinc","Hierro"],
+    correcta:0,
+    explicacion:"El cobre es un excelente conductor eléctrico."
+  },
+  {
+    pregunta:"¿Qué plástico se puede moldear de nuevo al calentarse?",
+    respuestas:["Termoestable","Termoplástico","Elastómero"],
+    correcta:1,
+    explicacion:"Los termoplásticos pueden volver a moldearse."
+  },
+  {
+    pregunta:"¿Cuál es un material pétreo natural?",
+    respuestas:["MDF","PVC","Granito"],
+    correcta:2,
+    explicacion:"El granito es una roca natural."
+  },
+  {
+    pregunta:"¿De dónde se obtiene la madera?",
+    respuestas:["De los árboles","Del petróleo","De minerales"],
+    correcta:0,
+    explicacion:"La madera es un material de origen vegetal."
+  },
+  {
+    pregunta:"¿Qué propiedad describe la resistencia al rayado?",
+    respuestas:["Dureza","Densidad","Dilatación"],
+    correcta:0,
+    explicacion:"La dureza es la resistencia al rayado."
+  },
+  {
+    pregunta:"¿Cuál es un plástico termoestable?",
+    respuestas:["PET","Resina epoxi","Polietileno"],
+    correcta:1,
+    explicacion:"Las resinas epoxi son termoestables."
+  },
+  {
+    pregunta:"¿Qué material se utiliza habitualmente para fabricar tejas?",
+    respuestas:["Cerámica","Cobre","Caucho"],
+    correcta:0,
+    explicacion:"Las tejas suelen fabricarse con cerámica."
+  }
+];
+
+let numero = 0;
+let puntos = 0;
+let bloqueado = false;
+
+const caja = document.getElementById("pregunta");
+const feedback = document.getElementById("feedback");
+const resultado = document.getElementById("resultado");
+const siguiente = document.getElementById("siguiente");
+const reiniciar = document.getElementById("reiniciar");
+
+function mostrarPregunta() {
+
+  bloqueado = false;
+  feedback.textContent = "";
+  resultado.textContent = "";
+
+  if (numero >= preguntas.length) {
+
+    caja.innerHTML = "<h3>¡Cuestionario terminado!</h3>";
+
+    resultado.textContent =
+      "Resultado: " + puntos + " de " +
+      preguntas.length + " respuestas correctas.";
+
+    reiniciar.style.display = "inline-block";
+    siguiente.style.display = "none";
+
+    return;
+  }
+
+  const q = preguntas[numero];
+
+  caja.innerHTML =
+    "<p><strong>Pregunta " +
+    (numero + 1) + " de " +
+    preguntas.length +
+    "</strong></p><p class='q'></p><div class='answers'></div>";
+
+  caja.querySelector(".q").textContent = q.pregunta;
+
+  const respuestas = caja.querySelector(".answers");
+
+  q.respuestas.forEach((texto, i) => {
+
+    const boton = document.createElement("button");
+
+    boton.textContent = texto;
+
+    boton.addEventListener("click", () => responder(i));
+
+    respuestas.appendChild(boton);
+
+  });
+}
+
+function responder(eleccion) {
+
+  if (bloqueado) return;
+
+  bloqueado = true;
+
+  const q = preguntas[numero];
+  const correcto = eleccion === q.correcta;
+
+  if (correcto) puntos++;
+
+  feedback.textContent =
+    (correcto ? "¡Correcto! " : "No exactamente. ") +
+    q.explicacion;
+
+  feedback.className =
+    "feedback " + (correcto ? "good" : "bad");
+
+  caja.querySelectorAll("button").forEach(boton => {
+    boton.disabled = true;
+  });
+
+  siguiente.style.display = "inline-block";
+}
+
+siguiente.addEventListener("click", () => {
+  numero++;
+  siguiente.style.display = "none";
+  mostrarPregunta();
+});
+
+reiniciar.addEventListener("click", () => {
+  numero = 0;
+  puntos = 0;
+  reiniciar.style.display = "none";
+  mostrarPregunta();
+});
+
+mostrarPregunta();
+
+</script>
+
+</body>
+</html>
